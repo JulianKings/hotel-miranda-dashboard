@@ -77,6 +77,7 @@ export const BasicTable = styled.table`
 export const ButtonContainer = styled.div`
 	flex: 1 0 auto;
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: flex-end;
 	align-items: flex-end;
     gap: 0.75rem;

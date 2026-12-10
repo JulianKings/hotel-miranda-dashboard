@@ -3,7 +3,8 @@ import { SidebarStatusInterface } from "../interfaces/componentProps";
 
 export const ContentComponentStyle = styled.div<SidebarStatusInterface>`
     display: grid;
-    grid-template-columns: ${props => props.$sidebarOpened ? 'min(25.5%, 21.56rem) 1fr' : '0 1fr'};
+    /* minmax(0, 1fr): a plain 1fr never shrinks below its widest content (a table), which pushed pages past the window. */
+    grid-template-columns: ${props => props.$sidebarOpened ? 'min(25.5%, 21.56rem) minmax(0, 1fr)' : '0 minmax(0, 1fr)'};
     grid-template-rows: 7.5rem 1fr;
     height: ${props => props.$sidebarOpened ? 'auto' : '100%'};
     min-height: ${props => props.$sidebarOpened ? '100%' : '0'};

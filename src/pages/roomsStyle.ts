@@ -2,13 +2,16 @@ import styled from "styled-components";
 
 export const RoomContainer = styled.div`
 	display: flex;
-	width: 100%;
+	flex-wrap: wrap;
+	gap: 1rem;
+	width: 98%;
+	margin: 0 auto;
 `;
 
 export const RoomCategories = styled.div`
 	display: flex;
-	width: 60%;
-	min-width: 40rem;
+	flex-wrap: wrap;
+	flex: 1 1 32rem;
 
 	p.selected {
 		border-bottom: 0.13rem solid #135846;
