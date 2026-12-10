@@ -17,10 +17,17 @@ export const SmallerMainComponent = styled.main`
     padding-top: 3rem;
 `;
 
-export const BasicTable = styled.table`
+/** Holds a table that can be wider than the page: it scrolls sideways instead of being cut off. */
+export const TableScroll = styled.div`
     width: 98%;
     margin: 0 auto;
     margin-top: 1.88rem;
+    overflow-x: auto;
+    border-radius: 1.25rem;
+`;
+
+export const BasicTable = styled.table`
+    width: 100%;
     background-color: #ffffff;
     border-radius: 1.25rem;
     border-spacing:0; 
@@ -42,7 +49,7 @@ export const BasicTable = styled.table`
 
     td {
         border-top: 0.06rem solid rgb(0, 0, 0, 0.05);
-        padding: 1.25rem 1.88rem;
+        padding: 1.25rem 1.25rem;
     }
 
     tr {
