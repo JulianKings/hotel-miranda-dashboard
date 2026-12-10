@@ -1,7 +1,7 @@
 import { Fragment } from "react/jsx-runtime";
 import { TableModuleProp } from "../interfaces/componentTableProps";
 import { TableSchema } from "../interfaces/tableManagement";
-import { BasicTable } from "../styledcomponents/main";
+import { BasicTable, TableScroll } from "../styledcomponents/main";
 import { FaArrowLeft, FaArrowRight, FaCalendarCheck, FaChevronDown, FaChevronUp, FaPhoneAlt } from "react-icons/fa";
 import { ApiAbstractInterface, ApiClientInterface, ApiContactInterface, ApiRoomInterface, ApiUserInterface } from "../interfaces/apiManagement";
 import NestedViewNotes from "./NestedViewNotes";
@@ -76,6 +76,7 @@ export function TableModule({ tableType, tableDataSchema, tableContent, updateSo
     }
 
     return (<>
+    <TableScroll>
     <BasicTable>
         <thead>
             <tr>
@@ -263,6 +264,7 @@ export function TableModule({ tableType, tableDataSchema, tableContent, updateSo
             }
         </tbody>
     </BasicTable>
+    </TableScroll>
 
     <TablePageContainer>
         {(page !== 0) ? <TablePrev onClick={() => {
