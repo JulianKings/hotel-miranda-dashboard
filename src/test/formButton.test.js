@@ -2,29 +2,20 @@
 import { render, screen } from '@testing-library/react';
 import FormButton from '../components/TestButton';
 
-test('try different button colors', async () => {
-    render(
-        <FormButton buttonColor='#df0000' title='Green Button' />,
-    );
+test('a button takes the color it is given', () => {
+    render(<FormButton buttonColor='#df0000' title='Red Button' />);
 
-    await screen.findByRole('button');
-    expect(screen.getByTestId('button').style._values).toEqual({"color": "rgb(223, 0, 0)"});
+    expect(screen.getByRole('button', { name: 'Red Button' }).style.color).toBe('rgb(223, 0, 0)');
 });
 
-test('try different button colors (red)', async () => {
-    render(
-        <FormButton buttonColor='red' title='Red Button' />,
-    );
+test('a named color works too', () => {
+    render(<FormButton buttonColor='blue' title='Blue Button' />);
 
-    await screen.findByRole('button');
-    expect(screen.getByTestId('button').style._values).toEqual({"color": "red"});
+    expect(screen.getByRole('button', { name: 'Blue Button' }).style.color).toBe('blue');
 });
 
-test('try different button colors (blue)', async () => {
-    render(
-        <FormButton buttonColor='blue' title='Blue Button' />,
-    );
+test('without a color the button uses the dashboard green', () => {
+    render(<FormButton title='Default Button' />);
 
-    await screen.findByRole('button');
-    expect(screen.getByTestId('button').style._values).toEqual({"color": "blue"});
+    expect(screen.getByRole('button', { name: 'Default Button' }).style.color).toBe('rgb(19, 88, 70)');
 });

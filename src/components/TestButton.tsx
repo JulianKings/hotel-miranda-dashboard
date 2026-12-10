@@ -1,11 +1,9 @@
-import PropTypes from 'prop-types';
-
-interface PropTypes {
-    buttonColor: string,
+interface FormButtonProps {
+    buttonColor?: string,
     title: string
 }
 
-export default function FormButton({buttonColor, title}: PropTypes)
+export default function FormButton({buttonColor, title}: FormButtonProps)
 {
     return <>
         <button data-testid='button' style={{color:  (buttonColor) ? buttonColor : '#135846'}}>{title}</button>

@@ -27,7 +27,7 @@ Admin panel for **Hotel Miranda**, a fictional hotel. Staff use it to manage boo
 | Styling | styled-components, SCSS, Mantine, MUI |
 | Charts | Recharts |
 | API | Hotel Miranda REST API, served by the [Laravel app](https://github.com/JulianKings/hotel-miranda-laravel) under `/api` |
-| Testing | Jest (snapshot and component tests), Cypress (end-to-end login flow) |
+| Testing | Jest + Testing Library (Redux store and component tests, run on every pull request by GitHub Actions), Cypress (end-to-end login flow) |
 | Deployment | AWS S3 static hosting, built and uploaded by GitHub Actions |
 
 ## Running it locally
@@ -64,7 +64,7 @@ src/
 ├── redux/slices/     # bookings, rooms, users, contact, amenities, client
 ├── logic/ util/      # API calls and helpers
 ├── styledcomponents/ # shared styled-components
-└── test/             # Jest tests and snapshots
+└── test/             # Jest tests
 cypress/e2e/          # end-to-end tests
 ```
 
